@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ОШ "Олимп"</title>
+<link rel="icon" href="/Olimp/public/uploads/logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="notif" class="notif hidden"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img src="/Olimp/public/uploads/logo.png" alt="logo" class="logo-img" />
+      <div>
+        <h1>ОШ "Олимп"</h1>
+        <p class="subtitle">Знания. Традиции. Будущее.</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="btn" id="aboutBtn">О сайте</button>
+      <button class="btn" id="adminPanelBtn">Админ панель</button>
+      <button class="btn" id="applyBtn">Отправить заявку</button>
+      <button class="btn accent" id="ownerPanelBtn">Панель владельца</button>
+      <button class="btn ghost" id="regBtn">Регистрация</button>
+      <button class="btn ghost" id="loginBtn">Вход</button>
+      <button class="btn ghost" id="logoutBtn" style="display:none">Выйти</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h2>Добро пожаловать в ОШ "Олимп"</h2>
+      <p>Новости, мероприятия, объявления — всё в одном месте.</p>
+    </section>
+
+    <section id="posts" class="posts"></section>
+  </main>
+
+  <div class="modal" id="aboutModal">
+    <div class="modal-card">
+      <h3>О сайте</h3>
+      <p>Сделано используя frontend/backend разработку. Код в закрытом доступе. Все права защищены © 2025.</p>
+      <div class="modal-actions"><button class="btn" data-close>Закрыть</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="regModal">
+    <div class="modal-card">
+      <h3>Регистрация</h3>
+      <input id="regFio" placeholder="ФИО"/>
+      <input id="regEmail" placeholder="Email" type="email"/>
+      <input id="regPass" placeholder="Пароль" type="password"/>
+      <div class="modal-actions">
+        <button class="btn accent" id="regSubmit">Регистрация</button>
+        <button class="btn ghost" data-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <h3>Вход</h3>
+      <input id="loginEmail" placeholder="Email" type="email"/>
+      <input id="loginPass" placeholder="Пароль" type="password"/>
+      <div class="modal-actions">
+        <button class="btn accent" id="loginSubmit">Войти</button>
+        <button class="btn ghost" data-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="applyModal">
+    <div class="modal-card">
+      <h3>Отправить заявку на права администратора</h3>
+      <p>Вы должны быть зарегистрированы и войти в аккаунт.</p>
+      <div class="modal-actions">
+        <button class="btn accent" id="applySubmit">Отправить заявку</button>
+        <button class="btn ghost" data-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="adminPanelModal">
+    <div class="modal-card wide">
+      <h3>Админ панель</h3>
+      <div class="admin-grid">
+        <div>
+          <h4>Создать публикацию</h4>
+          <input id="postTitle" placeholder="Заголовок (необязательно)"/>
+          <input id="postImage" type="file" accept="image/*"/>
+          <textarea id="postDesc" placeholder="Описание"></textarea>
+          <div class="modal-actions">
+            <button class="btn accent" id="postSubmit">Опубликовать</button>
+            <button class="btn ghost" data-close>Закрыть</button>
+          </div>
+        </div>
+        <div>
+          <h4>Инструкция</h4>
+          <p>Зарегистрируйтесь → отправьте заявку → владелец одобрит вас → вы станете админом → войдите и публикуйте.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ownerModal">
+    <div class="modal-card wide">
+      <h3>Панель владельца</h3>
+      <div class="owner-controls">
+        <div class="owner-auth">
+          <p>Введите пароль владельца:</p>
+          <input id="ownerPass" type="password" placeholder="Пароль владельца" />
+          <div class="modal-actions">
+            <button class="btn accent" id="ownerAuthBtn">Войти</button>
+            <button class="btn ghost" data-close>Закрыть</button>
+          </div>
+          <p class="hint">3 попытки, затем 5 минут блок.</p>
+          <p id="ownerMsg" class="owner-msg"></p>
+        </div>
+
+        <div class="owner-data" id="ownerData" style="display:none;">
+          <div class="owner-tabs">
+            <button class="tab active" data-tab="requests">Заявки</button>
+            <button class="tab" data-tab="admins">Админы</button>
+            <button class="tab" data-tab="posts">Посты</button>
+          </div>
+
+          <div id="ownerRequests" class="owner-panel"></div>
+          <div id="ownerAdmins" class="owner-panel" style="display:none;"></div>
+          <div id="ownerPosts" class="owner-panel" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="postViewModal">
+    <div class="modal-card">
+      <h3 id="pvTitle">Заголовок</h3>
+      <img id="pvImage" src="" alt="img" style="max-width:100%;border-radius:8px;margin-bottom:10px"/>
+      <p id="pvDesc"></p>
+      <div id="pvComments"></div>
+      <div class="modal-actions">
+        <input id="pvCommentInput" placeholder="Добавить комментарий..." />
+        <button class="btn accent" id="pvCommentBtn">Отправить</button>
+        <button class="btn" data-close>Закрыть</button>
+      </div>z
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
